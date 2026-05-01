@@ -10,3 +10,6 @@ Thumbs.db
 
 # Dev QA artifact from verify_guide.py — not shipped
 assets/guide/wiki-verify.png
+
+# Local Claude Code settings — not for the public repo
+.claude/
