@@ -7,3 +7,6 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# Dev QA artifact from verify_guide.py — not shipped
+assets/guide/wiki-verify.png
