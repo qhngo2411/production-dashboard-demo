@@ -1,10 +1,12 @@
 """Combine template.html + data.json + offline assets into ProductionBOM.html.
 
 Sentinels in template.html:
-  /*__DATA__*/         — replaced with data.json contents (a JSON literal)
-  /*__FONTS_CSS__*/    — replaced with offline @font-face CSS
-  __LOGO_DATA_URI__    — replaced with data: URI for the logo
-  __GUIDE_IMG_*__      — replaced with data: URIs for wiki screenshots
+  /*__DATA__*/                — replaced with data.json contents (a JSON literal)
+  /*__FONTS_CSS__*/           — replaced with offline @font-face CSS
+  /*__GUIDE_ANNOTATIONS__*/   — replaced with assets/guide/annotations.json
+                                (or {} if the screenshot pass hasn't run yet)
+  __LOGO_DATA_URI__           — replaced with data: URI for the logo
+  __GUIDE_IMG_*__             — replaced with data: URIs for wiki screenshots
 
 The /*__DATA_START__*/ and /*__DATA_END__*/ sibling markers inside the
 template wrap the JSON so the in-app "Save & Download" feature can splice
@@ -28,18 +30,30 @@ GUIDE_IMGS = {
     "__GUIDE_IMG_MATERIALS_BROWSE__": "assets/guide/materials-browse.png",
     "__GUIDE_IMG_MATERIALS_ADMIN__":  "assets/guide/materials-admin.png",
 }
+ANNOTATIONS_JSON = ROOT / "assets" / "guide" / "annotations.json"
 
 # Sanity-check sentinels and load inputs.
 data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
 data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 tpl = (ROOT / "template.html").read_text(encoding="utf-8")
-for sentinel in ("/*__DATA__*/", "/*__FONTS_CSS__*/", "__LOGO_DATA_URI__"):
+for sentinel in (
+    "/*__DATA__*/", "/*__FONTS_CSS__*/", "/*__GUIDE_ANNOTATIONS__*/",
+    "__LOGO_DATA_URI__",
+):
     if sentinel not in tpl:
         raise SystemExit(f"Template missing sentinel: {sentinel}")
+
+if ANNOTATIONS_JSON.exists():
+    annotations = json.loads(ANNOTATIONS_JSON.read_text(encoding="utf-8"))
+else:
+    print("  (no annotations.json yet — wiki figures will render without overlays)")
+    annotations = {}
+annotations_str = json.dumps(annotations, ensure_ascii=False).replace("</", "<\\/")
 
 out = (tpl
        .replace("/*__DATA__*/", data_json)
        .replace("/*__FONTS_CSS__*/", FONTS_CSS)
+       .replace("/*__GUIDE_ANNOTATIONS__*/", annotations_str)
        .replace("__LOGO_DATA_URI__", LOGO_DATA_URI))
 
 # Wiki screenshots are optional — if missing, leave a placeholder so the

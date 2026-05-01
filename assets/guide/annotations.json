@@ -1,0 +1,64 @@
+{
+  "bom-builder.png": [
+    {
+      "h": 195,
+      "w": 1768,
+      "x": 34,
+      "y": 145,
+      "label": "1. Configure: every input cascades into the BOM"
+    },
+    {
+      "h": 66,
+      "w": 1768,
+      "x": 34,
+      "y": 370,
+      "label": "2. Active selection summary with color swatch"
+    },
+    {
+      "h": 632,
+      "w": 1768,
+      "x": 34,
+      "y": 445,
+      "label": "3. Live BOM — item codes, mount, lead time, subtotal"
+    },
+    {
+      "h": 126,
+      "w": 1768,
+      "x": 34,
+      "y": 1104,
+      "label": "4. Grand total + max lead time"
+    }
+  ],
+  "materials-browse.png": [
+    {
+      "h": 56,
+      "w": 1768,
+      "x": 34,
+      "y": 171,
+      "label": "1. Live search + Expand-all / Collapse-all"
+    },
+    {
+      "h": 799,
+      "w": 1718,
+      "x": 59,
+      "y": 316,
+      "label": "2. Color-swatched finish rows with per-finish-type SKUs"
+    }
+  ],
+  "materials-admin.png": [
+    {
+      "h": 94,
+      "w": 1768,
+      "x": 34,
+      "y": 249,
+      "label": "1. Admin bar: Save & Download / Export .xlsx / Discard"
+    },
+    {
+      "h": 47,
+      "w": 262,
+      "x": 488,
+      "y": 477,
+      "label": "2. Unsaved edits highlight in amber"
+    }
+  ]
+}

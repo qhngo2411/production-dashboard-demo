@@ -8,60 +8,148 @@
   ],
   "finishes": {
     "Slate Grey": {
+      "code": "SG",
+      "color_hex": "#4a5568",
       "powder_coat_sku": "PC-SG-001",
       "anodized_sku": "AN-SG-014",
       "stainless_sku": null,
       "primary_hardware": "HW-ZN-01",
-      "secondary_hardware": "HW-ZN-02"
+      "secondary_hardware": "HW-ZN-02-PRO"
     },
     "Charcoal": {
+      "code": "CH",
+      "color_hex": "#2d3748",
       "powder_coat_sku": "PC-CH-002",
       "anodized_sku": "AN-CH-015",
       "stainless_sku": null,
       "primary_hardware": "HW-ZN-01",
-      "secondary_hardware": "HW-ZN-02"
+      "secondary_hardware": "HW-ZN-02-PRO"
     },
     "Safety Yellow": {
+      "code": "SY",
+      "color_hex": "#f6ad2b",
       "powder_coat_sku": "PC-SY-003",
       "anodized_sku": null,
       "stainless_sku": null,
       "primary_hardware": "HW-ZN-01",
-      "secondary_hardware": "HW-ZN-02"
+      "secondary_hardware": "HW-ZN-02-PRO"
     },
     "Signal Red": {
+      "code": "SR",
+      "color_hex": "#c53030",
       "powder_coat_sku": "PC-SR-004",
       "anodized_sku": null,
       "stainless_sku": null,
       "primary_hardware": "HW-ZN-01",
-      "secondary_hardware": "HW-ZN-02"
+      "secondary_hardware": "HW-ZN-02-PRO"
     },
     "Forest Green": {
+      "code": "FG",
+      "color_hex": "#2f5d3a",
       "powder_coat_sku": "PC-FG-005",
       "anodized_sku": "AN-FG-016",
       "stainless_sku": null,
       "primary_hardware": "HW-ZN-01",
-      "secondary_hardware": "HW-ZN-02"
+      "secondary_hardware": "HW-ZN-02-PRO"
     },
     "Navy Blue": {
+      "code": "NB",
+      "color_hex": "#23395d",
       "powder_coat_sku": "PC-NB-006",
       "anodized_sku": "AN-NB-017",
       "stainless_sku": null,
       "primary_hardware": "HW-ZN-01",
-      "secondary_hardware": "HW-ZN-02"
+      "secondary_hardware": "HW-ZN-02-PRO"
     },
     "Brushed Steel": {
+      "code": "BS",
+      "color_hex": "#a0aec0",
       "powder_coat_sku": null,
       "anodized_sku": "AN-BS-018",
       "stainless_sku": "SS-BS-021",
       "primary_hardware": "HW-SS-03",
-      "secondary_hardware": "HW-SS-04"
+      "secondary_hardware": "HW-SS-04-PRO"
     },
     "Mirror Polish": {
+      "code": "MP",
+      "color_hex": "#cbd5e0",
       "powder_coat_sku": null,
       "anodized_sku": null,
       "stainless_sku": "SS-MP-022",
       "primary_hardware": "HW-SS-03",
-      "secondary_hardware": "HW-SS-04"
+      "secondary_hardware": "HW-SS-04-PRO"
+    },
+    "Hammertone Bronze": {
+      "code": "HB",
+      "color_hex": "#7c5a3a",
+      "powder_coat_sku": "PC-HB-007",
+      "anodized_sku": "AN-HB-019",
+      "stainless_sku": null,
+      "primary_hardware": "HW-BR-05",
+      "secondary_hardware": "HW-BR-06-PRO"
+    },
+    "Matte Black": {
+      "code": "MB",
+      "color_hex": "#1a202c",
+      "powder_coat_sku": "PC-MB-008",
+      "anodized_sku": "AN-MB-020",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02-PRO"
+    },
+    "Arctic White": {
+      "code": "AW",
+      "color_hex": "#f7fafc",
+      "powder_coat_sku": "PC-AW-009",
+      "anodized_sku": null,
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02-PRO"
+    },
+    "Industrial Cream": {
+      "code": "IC",
+      "color_hex": "#ede2c6",
+      "powder_coat_sku": "PC-IC-010",
+      "anodized_sku": null,
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02-PRO"
+    },
+    "Cobalt Blue": {
+      "code": "CB",
+      "color_hex": "#1e4cb1",
+      "powder_coat_sku": "PC-CB-011",
+      "anodized_sku": "AN-CB-023",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02-PRO"
+    },
+    "Teal": {
+      "code": "TL",
+      "color_hex": "#218380",
+      "powder_coat_sku": "PC-TL-012",
+      "anodized_sku": "AN-TL-024",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02-PRO"
+    },
+    "Stainless 304": {
+      "code": "S4",
+      "color_hex": "#a8b2bd",
+      "powder_coat_sku": null,
+      "anodized_sku": null,
+      "stainless_sku": "SS-304-025",
+      "primary_hardware": "HW-SS-03",
+      "secondary_hardware": "HW-SS-04-PRO"
+    },
+    "Stainless 316": {
+      "code": "S6",
+      "color_hex": "#9ca3ad",
+      "powder_coat_sku": null,
+      "anodized_sku": null,
+      "stainless_sku": "SS-316-026",
+      "primary_hardware": "HW-SS-07",
+      "secondary_hardware": "HW-SS-08-PRO"
     }
   },
   "edge_bands": {
@@ -73,7 +161,15 @@
       "Forest Green": "EB-FG-S",
       "Navy Blue": "EB-NB-S",
       "Brushed Steel": "EB-BS-S",
-      "Mirror Polish": "EB-MP-S"
+      "Mirror Polish": "EB-MP-S",
+      "Hammertone Bronze": "EB-HB-S",
+      "Matte Black": "EB-MB-S",
+      "Arctic White": "EB-AW-S",
+      "Industrial Cream": "EB-IC-S",
+      "Cobalt Blue": "EB-CB-S",
+      "Teal": "EB-TL-S",
+      "Stainless 304": "EB-S4-S",
+      "Stainless 316": "EB-S6-S"
     },
     "reinforced": {
       "Slate Grey": "EB-SG-R",
@@ -83,17 +179,499 @@
       "Forest Green": "EB-FG-R",
       "Navy Blue": "EB-NB-R",
       "Brushed Steel": "EB-BS-R",
-      "Mirror Polish": "EB-MP-R"
+      "Mirror Polish": "EB-MP-R",
+      "Hammertone Bronze": "EB-HB-R",
+      "Matte Black": "EB-MB-R",
+      "Arctic White": "EB-AW-R",
+      "Industrial Cream": "EB-IC-R",
+      "Cobalt Blue": "EB-CB-R",
+      "Teal": "EB-TL-R",
+      "Stainless 304": "EB-S4-R",
+      "Stainless 316": "EB-S6-R"
+    }
+  },
+  "pricing": {
+    "Frame Steel 14ga": {
+      "Powder Coat": {
+        "price": 8.5,
+        "lead": 5
+      },
+      "Anodized": {
+        "price": 12.32,
+        "lead": 9
+      },
+      "Stainless": {
+        "price": 17.85,
+        "lead": 12
+      }
+    },
+    "Cabinet Body 16ga": {
+      "Powder Coat": {
+        "price": 240.0,
+        "lead": 7
+      },
+      "Anodized": {
+        "price": 348.0,
+        "lead": 11
+      },
+      "Stainless": {
+        "price": 504.0,
+        "lead": 14
+      }
+    },
+    "Rack Steel 12ga": {
+      "Powder Coat": {
+        "price": 12.0,
+        "lead": 5
+      },
+      "Anodized": {
+        "price": 17.4,
+        "lead": 9
+      },
+      "Stainless": {
+        "price": 25.2,
+        "lead": 12
+      }
+    },
+    "Cart Frame 14ga": {
+      "Powder Coat": {
+        "price": 10.5,
+        "lead": 5
+      },
+      "Anodized": {
+        "price": 15.22,
+        "lead": 9
+      },
+      "Stainless": {
+        "price": 22.05,
+        "lead": 12
+      }
+    },
+    "Bin Wall Panel": {
+      "Powder Coat": {
+        "price": 95.0,
+        "lead": 6
+      },
+      "Anodized": {
+        "price": 137.75,
+        "lead": 10
+      },
+      "Stainless": {
+        "price": 199.5,
+        "lead": 13
+      }
+    },
+    "Worktop Panel": {
+      "—": {
+        "price": 180.0,
+        "lead": 6
+      }
+    },
+    "Backsplash": {
+      "—": {
+        "price": 45.0,
+        "lead": 4
+      }
+    },
+    "Lower Shelf": {
+      "—": {
+        "price": 62.0,
+        "lead": 5
+      }
+    },
+    "Pegboard Insert": {
+      "—": {
+        "price": 38.0,
+        "lead": 4
+      }
+    },
+    "Shelf Panel": {
+      "—": {
+        "price": 52.0,
+        "lead": 5
+      }
+    },
+    "Door Panel": {
+      "—": {
+        "price": 74.0,
+        "lead": 6
+      }
+    },
+    "Backplate": {
+      "—": {
+        "price": 28.0,
+        "lead": 4
+      }
+    },
+    "Top Mat": {
+      "—": {
+        "price": 22.0,
+        "lead": 3
+      }
+    },
+    "Drawer Slide Set": {
+      "—": {
+        "price": 34.0,
+        "lead": 4
+      }
+    },
+    "Lock Assembly": {
+      "—": {
+        "price": 48.0,
+        "lead": 5
+      }
+    },
+    "Side Hook Strip": {
+      "—": {
+        "price": 14.0,
+        "lead": 3
+      }
+    },
+    "Drawer Liner": {
+      "—": {
+        "price": 18.0,
+        "lead": 3
+      }
+    },
+    "Push Handle": {
+      "—": {
+        "price": 26.0,
+        "lead": 3
+      }
+    },
+    "Brake Lever": {
+      "—": {
+        "price": 12.0,
+        "lead": 3
+      }
+    },
+    "Tray Insert": {
+      "—": {
+        "price": 24.0,
+        "lead": 3
+      }
+    },
+    "Power Strip Bracket": {
+      "—": {
+        "price": 16.0,
+        "lead": 3
+      }
+    },
+    "Cross Brace": {
+      "—": {
+        "price": 9.0,
+        "lead": 4
+      }
+    },
+    "Leveling Feet": {
+      "—": {
+        "price": 22.0,
+        "lead": 3
+      }
+    },
+    "Caster Set": {
+      "—": {
+        "price": 54.0,
+        "lead": 4
+      }
+    },
+    "Wall Bracket": {
+      "—": {
+        "price": 18.0,
+        "lead": 3
+      }
+    },
+    "Mount Bracket": {
+      "—": {
+        "price": 11.0,
+        "lead": 4
+      }
+    },
+    "Spacer Set": {
+      "—": {
+        "price": 7.5,
+        "lead": 3
+      }
+    },
+    "Mount Rail": {
+      "—": {
+        "price": 4.2,
+        "lead": 4
+      }
+    },
+    "Floor Stand": {
+      "—": {
+        "price": 88.0,
+        "lead": 6
+      }
+    },
+    "Anti-Tip Strap": {
+      "—": {
+        "price": 9.0,
+        "lead": 3
+      }
+    },
+    "Anti-Slip Grip": {
+      "—": {
+        "price": 3.5,
+        "lead": 2
+      }
+    },
+    "Bin Set Small": {
+      "—": {
+        "price": 42.0,
+        "lead": 4
+      }
+    },
+    "Bin Set Large": {
+      "—": {
+        "price": 68.0,
+        "lead": 5
+      }
+    },
+    "Tool Hooks": {
+      "—": {
+        "price": 16.0,
+        "lead": 3
+      }
+    },
+    "Label Strip": {
+      "—": {
+        "price": 1.8,
+        "lead": 2
+      }
+    },
+    "Divider Set": {
+      "—": {
+        "price": 12.0,
+        "lead": 3
+      }
+    },
+    "Bumper Strip": {
+      "—": {
+        "price": 2.9,
+        "lead": 2
+      }
+    },
+    "Hardware Kit": {
+      "—": {
+        "price": 32.0,
+        "lead": 4
+      }
+    },
+    "Edge Banding": {
+      "—": {
+        "price": 1.1,
+        "lead": 3
+      }
+    }
+  },
+  "mounting": {
+    "Anti-Slip Grip": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Anti-Tip Strap": {
+      "floor": true,
+      "wall": true,
+      "mobile": false
+    },
+    "Backplate": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Backsplash": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Bin Set Large": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Bin Set Small": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Bin Wall Panel": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Brake Lever": {
+      "floor": false,
+      "wall": false,
+      "mobile": true
+    },
+    "Bumper Strip": {
+      "floor": false,
+      "wall": false,
+      "mobile": true
+    },
+    "Cabinet Body 16ga": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Cart Frame 14ga": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Caster Set": {
+      "floor": false,
+      "wall": false,
+      "mobile": true
+    },
+    "Cross Brace": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Divider Set": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Door Panel": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Drawer Liner": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Drawer Slide Set": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Edge Banding": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Floor Stand": {
+      "floor": true,
+      "wall": false,
+      "mobile": false
+    },
+    "Frame Steel 14ga": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Hardware Kit": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Label Strip": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Leveling Feet": {
+      "floor": true,
+      "wall": false,
+      "mobile": false
+    },
+    "Lock Assembly": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Lower Shelf": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Mount Bracket": {
+      "floor": false,
+      "wall": true,
+      "mobile": false
+    },
+    "Mount Rail": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Pegboard Insert": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Power Strip Bracket": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Push Handle": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Rack Steel 12ga": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Shelf Panel": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Side Hook Strip": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Spacer Set": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Tool Hooks": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Top Mat": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Tray Insert": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
+    },
+    "Wall Bracket": {
+      "floor": false,
+      "wall": true,
+      "mobile": false
+    },
+    "Worktop Panel": {
+      "floor": true,
+      "wall": true,
+      "mobile": true
     }
   },
   "boms": {
     "Workbench": {
       "config_selectable": true,
+      "structural": "Frame Steel 14ga",
       "components": [
         {
           "name": "Frame Steel 14ga",
           "unit": "ft",
-          "item": "FR-14"
+          "item": "__STRUCT__"
         },
         {
           "name": "Worktop Panel",
@@ -101,14 +679,44 @@
           "item": "WT-PNL"
         },
         {
-          "name": "Leveling Feet",
-          "unit": "set",
-          "item": "FT-LVL"
+          "name": "Backsplash",
+          "unit": "ea",
+          "item": "BK-SPL"
+        },
+        {
+          "name": "Lower Shelf",
+          "unit": "ea",
+          "item": "LW-SHF"
+        },
+        {
+          "name": "Pegboard Insert",
+          "unit": "ea",
+          "item": "PG-INS"
+        },
+        {
+          "name": "Power Strip Bracket",
+          "unit": "ea",
+          "item": "PW-BRK"
         },
         {
           "name": "Cross Brace",
           "unit": "ea",
           "item": "CB-STD"
+        },
+        {
+          "name": "Leveling Feet",
+          "unit": "set",
+          "item": "FT-LVL"
+        },
+        {
+          "name": "Caster Set",
+          "unit": "set",
+          "item": "CS-4PK"
+        },
+        {
+          "name": "Wall Bracket",
+          "unit": "set",
+          "item": "WB-2PK"
         },
         {
           "name": "Hardware Kit",
@@ -128,9 +736,15 @@
           "values": {
             "Frame Steel 14ga": 12,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 0,
+            "Pegboard Insert": 0,
+            "Power Strip Bracket": 1,
             "Cross Brace": 1,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 6
           }
         },
@@ -140,9 +754,15 @@
           "values": {
             "Frame Steel 14ga": 12,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 0,
+            "Pegboard Insert": 0,
+            "Power Strip Bracket": 1,
             "Cross Brace": 1,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 8
           }
         },
@@ -152,9 +772,15 @@
           "values": {
             "Frame Steel 14ga": 16,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 1,
+            "Pegboard Insert": 0,
+            "Power Strip Bracket": 1,
             "Cross Brace": 2,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 9
           }
         },
@@ -164,9 +790,15 @@
           "values": {
             "Frame Steel 14ga": 16,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 1,
+            "Pegboard Insert": 0,
+            "Power Strip Bracket": 1,
             "Cross Brace": 2,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 12
           }
         },
@@ -176,9 +808,15 @@
           "values": {
             "Frame Steel 14ga": 20,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 1,
+            "Pegboard Insert": 1,
+            "Power Strip Bracket": 1,
             "Cross Brace": 2,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 12
           }
         },
@@ -188,9 +826,15 @@
           "values": {
             "Frame Steel 14ga": 20,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 1,
+            "Pegboard Insert": 1,
+            "Power Strip Bracket": 1,
             "Cross Brace": 2,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 16
           }
         },
@@ -200,9 +844,15 @@
           "values": {
             "Frame Steel 14ga": 24,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 2,
+            "Pegboard Insert": 1,
+            "Power Strip Bracket": 1,
             "Cross Brace": 3,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 15
           }
         },
@@ -212,9 +862,15 @@
           "values": {
             "Frame Steel 14ga": 24,
             "Worktop Panel": 1,
-            "Leveling Feet": 1,
+            "Backsplash": 1,
+            "Lower Shelf": 2,
+            "Pegboard Insert": 1,
+            "Power Strip Bracket": 1,
             "Cross Brace": 3,
-            "Hardware Kit": "__HW__",
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 20
           }
         }
@@ -222,11 +878,12 @@
     },
     "Tool Cabinet": {
       "config_selectable": true,
+      "structural": "Cabinet Body 16ga",
       "components": [
         {
           "name": "Cabinet Body 16ga",
           "unit": "ea",
-          "item": "CB-16"
+          "item": "__STRUCT__"
         },
         {
           "name": "Drawer Slide Set",
@@ -244,6 +901,36 @@
           "item": "LK-ASM"
         },
         {
+          "name": "Top Mat",
+          "unit": "ea",
+          "item": "TP-MAT"
+        },
+        {
+          "name": "Side Hook Strip",
+          "unit": "ea",
+          "item": "SH-HOOK"
+        },
+        {
+          "name": "Drawer Liner",
+          "unit": "set",
+          "item": "DR-LIN"
+        },
+        {
+          "name": "Leveling Feet",
+          "unit": "set",
+          "item": "FT-LVL"
+        },
+        {
+          "name": "Caster Set",
+          "unit": "set",
+          "item": "CS-4PK"
+        },
+        {
+          "name": "Wall Bracket",
+          "unit": "set",
+          "item": "WB-2PK"
+        },
+        {
           "name": "Hardware Kit",
           "unit": "kit",
           "item": "__HW__"
@@ -263,7 +950,13 @@
             "Drawer Slide Set": 2,
             "Door Panel": 1,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 1,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 6
           }
         },
@@ -275,7 +968,13 @@
             "Drawer Slide Set": 2,
             "Door Panel": 1,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 1,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 8
           }
         },
@@ -287,7 +986,13 @@
             "Drawer Slide Set": 3,
             "Door Panel": 2,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 2,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 9
           }
         },
@@ -299,7 +1004,13 @@
             "Drawer Slide Set": 3,
             "Door Panel": 2,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 2,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 12
           }
         },
@@ -311,7 +1022,13 @@
             "Drawer Slide Set": 4,
             "Door Panel": 2,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 2,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 12
           }
         },
@@ -323,7 +1040,13 @@
             "Drawer Slide Set": 4,
             "Door Panel": 2,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 2,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 16
           }
         },
@@ -335,7 +1058,13 @@
             "Drawer Slide Set": 5,
             "Door Panel": 2,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 3,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 15
           }
         },
@@ -347,7 +1076,13 @@
             "Drawer Slide Set": 5,
             "Door Panel": 2,
             "Lock Assembly": 1,
-            "Hardware Kit": "__HW__",
+            "Top Mat": 1,
+            "Side Hook Strip": 3,
+            "Drawer Liner": 1,
+            "Leveling Feet": 1,
+            "Caster Set": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1,
             "Edge Banding": 20
           }
         }
@@ -355,11 +1090,12 @@
     },
     "Wall Rack": {
       "config_selectable": false,
+      "structural": "Rack Steel 12ga",
       "components": [
         {
           "name": "Rack Steel 12ga",
           "unit": "ft",
-          "item": "RK-12"
+          "item": "__STRUCT__"
         },
         {
           "name": "Mount Bracket",
@@ -367,9 +1103,29 @@
           "item": "MT-BRK"
         },
         {
+          "name": "Backplate",
+          "unit": "ea",
+          "item": "BK-PLT"
+        },
+        {
+          "name": "Spacer Set",
+          "unit": "set",
+          "item": "SP-SET"
+        },
+        {
           "name": "Tool Hooks",
           "unit": "set",
           "item": "HK-SET"
+        },
+        {
+          "name": "Anti-Slip Grip",
+          "unit": "ea",
+          "item": "AS-GRP"
+        },
+        {
+          "name": "Wall Bracket",
+          "unit": "set",
+          "item": "WB-2PK"
         },
         {
           "name": "Hardware Kit",
@@ -384,8 +1140,12 @@
           "values": {
             "Rack Steel 12ga": 6,
             "Mount Bracket": 2,
+            "Backplate": 1,
+            "Spacer Set": 1,
             "Tool Hooks": 1,
-            "Hardware Kit": "__HW__"
+            "Anti-Slip Grip": 2,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1
           }
         },
         {
@@ -394,8 +1154,12 @@
           "values": {
             "Rack Steel 12ga": 9,
             "Mount Bracket": 3,
+            "Backplate": 1,
+            "Spacer Set": 1,
             "Tool Hooks": 1,
-            "Hardware Kit": "__HW__"
+            "Anti-Slip Grip": 3,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1
           }
         },
         {
@@ -404,8 +1168,12 @@
           "values": {
             "Rack Steel 12ga": 12,
             "Mount Bracket": 4,
+            "Backplate": 2,
+            "Spacer Set": 1,
             "Tool Hooks": 1,
-            "Hardware Kit": "__HW__"
+            "Anti-Slip Grip": 4,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1
           }
         },
         {
@@ -414,24 +1182,24 @@
           "values": {
             "Rack Steel 12ga": 15,
             "Mount Bracket": 4,
+            "Backplate": 2,
+            "Spacer Set": 1,
             "Tool Hooks": 1,
-            "Hardware Kit": "__HW__"
+            "Anti-Slip Grip": 4,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1
           }
         }
       ]
     },
     "Mobile Cart": {
       "config_selectable": true,
+      "structural": "Cart Frame 14ga",
       "components": [
         {
           "name": "Cart Frame 14ga",
           "unit": "ft",
-          "item": "CF-14"
-        },
-        {
-          "name": "Caster Set",
-          "unit": "set",
-          "item": "CS-4PK"
+          "item": "__STRUCT__"
         },
         {
           "name": "Shelf Panel",
@@ -442,6 +1210,31 @@
           "name": "Push Handle",
           "unit": "ea",
           "item": "PH-STD"
+        },
+        {
+          "name": "Tray Insert",
+          "unit": "ea",
+          "item": "TR-INS"
+        },
+        {
+          "name": "Brake Lever",
+          "unit": "ea",
+          "item": "BK-LVR"
+        },
+        {
+          "name": "Bumper Strip",
+          "unit": "ft",
+          "item": "BP-STR"
+        },
+        {
+          "name": "Caster Set",
+          "unit": "set",
+          "item": "CS-4PK"
+        },
+        {
+          "name": "Leveling Feet",
+          "unit": "set",
+          "item": "FT-LVL"
         },
         {
           "name": "Hardware Kit",
@@ -460,10 +1253,14 @@
           "config": "Standard",
           "values": {
             "Cart Frame 14ga": 10,
-            "Caster Set": 1,
             "Shelf Panel": 1,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 1,
+            "Brake Lever": 1,
+            "Bumper Strip": 4,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 6
           }
         },
@@ -472,10 +1269,14 @@
           "config": "Reinforced",
           "values": {
             "Cart Frame 14ga": 10,
-            "Caster Set": 1,
             "Shelf Panel": 1,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 1,
+            "Brake Lever": 1,
+            "Bumper Strip": 4,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 8
           }
         },
@@ -484,10 +1285,14 @@
           "config": "Standard",
           "values": {
             "Cart Frame 14ga": 14,
-            "Caster Set": 1,
             "Shelf Panel": 2,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 1,
+            "Brake Lever": 2,
+            "Bumper Strip": 6,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 9
           }
         },
@@ -496,10 +1301,14 @@
           "config": "Reinforced",
           "values": {
             "Cart Frame 14ga": 14,
-            "Caster Set": 1,
             "Shelf Panel": 2,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 1,
+            "Brake Lever": 2,
+            "Bumper Strip": 6,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 12
           }
         },
@@ -508,10 +1317,14 @@
           "config": "Standard",
           "values": {
             "Cart Frame 14ga": 18,
-            "Caster Set": 1,
             "Shelf Panel": 2,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 2,
+            "Brake Lever": 2,
+            "Bumper Strip": 8,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 12
           }
         },
@@ -520,10 +1333,14 @@
           "config": "Reinforced",
           "values": {
             "Cart Frame 14ga": 18,
-            "Caster Set": 1,
             "Shelf Panel": 2,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 2,
+            "Brake Lever": 2,
+            "Bumper Strip": 8,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 16
           }
         },
@@ -532,10 +1349,14 @@
           "config": "Standard",
           "values": {
             "Cart Frame 14ga": 22,
-            "Caster Set": 1,
             "Shelf Panel": 3,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 2,
+            "Brake Lever": 2,
+            "Bumper Strip": 10,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 15
           }
         },
@@ -544,10 +1365,14 @@
           "config": "Reinforced",
           "values": {
             "Cart Frame 14ga": 22,
-            "Caster Set": 1,
             "Shelf Panel": 3,
             "Push Handle": 1,
-            "Hardware Kit": "__HW__",
+            "Tray Insert": 2,
+            "Brake Lever": 2,
+            "Bumper Strip": 10,
+            "Caster Set": 1,
+            "Leveling Feet": 1,
+            "Hardware Kit": 1,
             "Edge Banding": 20
           }
         }
@@ -555,11 +1380,12 @@
     },
     "Modular Bin Wall": {
       "config_selectable": false,
+      "structural": "Bin Wall Panel",
       "components": [
         {
           "name": "Bin Wall Panel",
           "unit": "ea",
-          "item": "BW-PNL"
+          "item": "__STRUCT__"
         },
         {
           "name": "Bin Set Small",
@@ -577,6 +1403,31 @@
           "item": "MR-STD"
         },
         {
+          "name": "Label Strip",
+          "unit": "ft",
+          "item": "LB-STR"
+        },
+        {
+          "name": "Divider Set",
+          "unit": "set",
+          "item": "DV-SET"
+        },
+        {
+          "name": "Anti-Tip Strap",
+          "unit": "ea",
+          "item": "AT-STR"
+        },
+        {
+          "name": "Floor Stand",
+          "unit": "ea",
+          "item": "FL-STD"
+        },
+        {
+          "name": "Wall Bracket",
+          "unit": "set",
+          "item": "WB-2PK"
+        },
+        {
           "name": "Hardware Kit",
           "unit": "kit",
           "item": "__HW__"
@@ -591,7 +1442,12 @@
             "Bin Set Small": 1,
             "Bin Set Large": 0,
             "Mount Rail": 4,
-            "Hardware Kit": "__HW__"
+            "Label Strip": 3,
+            "Divider Set": 1,
+            "Anti-Tip Strap": 1,
+            "Floor Stand": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1
           }
         },
         {
@@ -602,7 +1458,12 @@
             "Bin Set Small": 2,
             "Bin Set Large": 1,
             "Mount Rail": 6,
-            "Hardware Kit": "__HW__"
+            "Label Strip": 5,
+            "Divider Set": 1,
+            "Anti-Tip Strap": 1,
+            "Floor Stand": 1,
+            "Wall Bracket": 1,
+            "Hardware Kit": 1
           }
         },
         {
@@ -613,7 +1474,12 @@
             "Bin Set Small": 2,
             "Bin Set Large": 1,
             "Mount Rail": 8,
-            "Hardware Kit": "__HW__"
+            "Label Strip": 7,
+            "Divider Set": 2,
+            "Anti-Tip Strap": 2,
+            "Floor Stand": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1
           }
         },
         {
@@ -624,16 +1490,21 @@
             "Bin Set Small": 3,
             "Bin Set Large": 2,
             "Mount Rail": 10,
-            "Hardware Kit": "__HW__"
+            "Label Strip": 9,
+            "Divider Set": 2,
+            "Anti-Tip Strap": 2,
+            "Floor Stand": 1,
+            "Wall Bracket": 2,
+            "Hardware Kit": 1
           }
         }
       ]
     }
   },
   "workbook_meta": {
-    "Workbook Version": "Demo 1.0",
-    "Last Updated": "2026-01-15",
-    "Editor": "Atlas Manufacturing Co. Demo",
+    "Workbook Version": "Demo 2.0",
+    "Last Updated": "2026-04-30",
+    "Editor": "Atlas Manufacturing Co. (demo)",
     "Notes": "Fictional dataset for portfolio demo. Not real product data."
   }
 }

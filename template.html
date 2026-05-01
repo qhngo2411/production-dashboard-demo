@@ -14,6 +14,7 @@
   --muted: #5e6b7a;
   --line: #d8dee6;
   --accent: #1f6f8b;
+  --accent-strong: #185768;
   --accent-soft: #e3eff4;
   --warn: #b85c00;
   --warn-soft: #fdf2e1;
@@ -34,6 +35,8 @@ body{
   color: var(--ink);
   background: var(--bg);
   line-height: 1.45;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
 }
 
 /* ---------- App shell ---------- */
@@ -77,7 +80,7 @@ body{
   border-color: var(--accent);
 }
 
-main{ padding: 28px; max-width: 1280px; margin: 0 auto; }
+main{ padding: 28px; max-width: 1280px; margin: 0 auto; width: 100%; flex: 1; }
 section.view{ display: none; }
 section.view.active{ display: block; }
 
@@ -100,8 +103,9 @@ h2 + .sub{ color: var(--muted); margin-bottom: 18px; }
 /* ---------- Form controls ---------- */
 .controls{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
+  margin-bottom: 8px;
 }
 .field label{
   display: block;
@@ -112,7 +116,7 @@ h2 + .sub{ color: var(--muted); margin-bottom: 18px; }
   letter-spacing: .5px;
   margin-bottom: 4px;
 }
-.field select, .field input[type=text]{
+.field select, .field input[type=text], .field input[type=number], .field input[type=search]{
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--line);
@@ -125,6 +129,7 @@ h2 + .sub{ color: var(--muted); margin-bottom: 18px; }
   outline: 2px solid var(--accent-soft);
   border-color: var(--accent);
 }
+.field select:disabled{ background: #f3f5f8; color: var(--muted); cursor: not-allowed; }
 
 button.btn{
   font: inherit;
@@ -137,14 +142,48 @@ button.btn{
 }
 button.btn:hover{ background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 button.btn.primary{ background: var(--accent); color: white; border-color: var(--accent); }
-button.btn.primary:hover{ background: #185768; }
+button.btn.primary:hover{ background: var(--accent-strong); }
 button.btn.warn{ background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+button.btn.ghost{ background: transparent; border-color: transparent; color: var(--muted); }
+button.btn.ghost:hover{ background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Color swatch (used in BOM caption + finish dropdown native option) ---------- */
+.swatch{
+  display: inline-block;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,.25);
+  vertical-align: -2px;
+  margin-right: 6px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+}
+
+/* ---------- BOM caption row ---------- */
+.bom-caption{
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px 16px;
+  margin: 20px 0 6px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, var(--accent-soft) 0%, #fafbfc 100%);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+}
+.bom-caption .tag{
+  background: white;
+  border: 1px solid var(--line);
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.bom-caption .tag b{ color: var(--ink); font-weight: 600; }
 
 /* ---------- BOM table ---------- */
 table.bom{
   width: 100%;
   border-collapse: collapse;
-  margin-top: 18px;
+  margin-top: 6px;
   font-variant-numeric: tabular-nums;
 }
 table.bom th, table.bom td{
@@ -160,11 +199,54 @@ table.bom th{
   letter-spacing: .5px;
   color: var(--accent);
 }
-table.bom td.qty{ text-align: right; font-weight: 500; }
-table.bom td.unit{ color: var(--muted); width: 70px; }
+table.bom td.qty,
+table.bom td.price,
+table.bom td.subtotal{ text-align: right; font-weight: 500; }
+table.bom td.subtotal{ font-weight: 600; color: var(--ink); }
+table.bom td.unit{ color: var(--muted); width: 60px; }
+table.bom td.lead{ color: var(--muted); width: 90px; }
+table.bom td.mount{ color: var(--muted); width: 90px; font-size: 12px; }
 table.bom td.item{ color: var(--muted); font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+table.bom tr.struct td{ background: rgba(31,111,139,.04); }
+table.bom tr.flash td{ background: var(--warn-soft); transition: background .8s ease-out; }
+
+/* ---------- BOM summary panel ---------- */
+.bom-summary{
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 16px 20px;
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+}
+.bom-summary .label{ opacity: .85; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+.bom-summary .value{ font-family: var(--serif); font-size: 24px; font-weight: 600; }
+.bom-summary .lead-value{ font-family: var(--serif); font-size: 18px; font-weight: 500; }
 
 /* ---------- Materials Lookup ---------- */
+.materials-toolbar{
+  display: flex; flex-wrap: wrap;
+  gap: 10px; align-items: center;
+  margin-bottom: 14px;
+}
+.materials-toolbar input[type=search]{
+  flex: 1 1 280px;
+  min-width: 220px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  font: inherit;
+}
+.materials-toolbar input[type=search]:focus{
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+.materials-toolbar .spacer{ flex: 1; }
+
 details.fold{
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -178,6 +260,7 @@ details.fold > summary{
   font-weight: 600;
   list-style: none;
   display: flex; align-items: center; gap: 10px;
+  user-select: none;
 }
 details.fold > summary::-webkit-details-marker{ display: none; }
 details.fold > summary::before{
@@ -188,7 +271,19 @@ details.fold > summary::before{
   font-size: 12px;
 }
 details.fold[open] > summary::before{ transform: rotate(90deg); }
+details.fold > summary .count{
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 6px;
+}
 details.fold .body{ padding: 0 16px 16px; }
+.fold-collapse-row{
+  display: flex; justify-content: flex-end;
+  padding: 10px 0 2px;
+  border-top: 1px dashed var(--line);
+  margin-top: 10px;
+}
 
 table.lookup{
   width: 100%;
@@ -209,6 +304,7 @@ table.lookup th{
   color: var(--muted);
   letter-spacing: .4px;
 }
+table.lookup tr.hidden{ display: none; }
 table.lookup td.editable{ cursor: text; }
 table.lookup td.editable:hover{ background: var(--accent-soft); }
 table.lookup td.dirty{ background: var(--warn-soft); }
@@ -285,11 +381,11 @@ table.lookup td.dirty{ background: var(--warn-soft); }
 .wiki-figure .anno-label{
   fill: var(--warn);
   font-family: var(--sans);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   paint-order: stroke;
   stroke: white;
-  stroke-width: 4px;
+  stroke-width: 5px;
 }
 .wiki p{ max-width: 72ch; }
 .wiki ul{ max-width: 72ch; }
@@ -300,12 +396,31 @@ table.lookup td.dirty{ background: var(--warn-soft); }
   font-size: 13px;
 }
 
-/* ---------- Footer / meta ---------- */
-.meta{
-  text-align: center;
-  color: var(--muted);
+/* ---------- Footer ---------- */
+footer.appfooter{
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: 14px 28px;
+  display: flex; flex-wrap: wrap;
+  gap: 8px 24px;
+  align-items: center;
   font-size: 12px;
-  padding: 16px;
+  color: var(--muted);
+}
+footer.appfooter .meta-left{ flex: 1 1 auto; }
+footer.appfooter .meta-right{ display: flex; gap: 14px; align-items: center; }
+footer.appfooter a{ color: var(--accent); text-decoration: none; }
+footer.appfooter a:hover{ text-decoration: underline; }
+footer.appfooter .pill{
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid #f0c994;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
 }
 </style>
 </head>
@@ -330,27 +445,70 @@ table.lookup td.dirty{ background: var(--warn-soft); }
 <section id="view-builder" class="view active">
   <div class="panel">
     <h2>BOM Builder</h2>
-    <div class="sub">Pick a product line, finish, and size to generate its bill of materials.</div>
+    <div class="sub">Pick a product line and configure it. Every option below visibly cascades through the bill of materials — item codes, mounting rows, hardware tier, lead time, and price.</div>
     <div class="controls">
       <div class="field"><label for="bomType">Product Line</label>
         <select id="bomType"></select></div>
       <div class="field"><label for="finish">Finish</label>
         <select id="finish"></select></div>
+      <div class="field"><label for="finishType">Finish Type</label>
+        <select id="finishType">
+          <option value="Powder Coat">Powder Coat</option>
+          <option value="Anodized">Anodized</option>
+          <option value="Stainless">Stainless</option>
+        </select></div>
       <div class="field"><label for="productSize">Size</label>
         <select id="productSize"></select></div>
       <div class="field" id="configWrap"><label for="config">Configuration</label>
-        <select id="config"><option>Standard</option><option>Reinforced</option></select></div>
-      <div class="field"><label for="finishType">Finish Type</label>
-        <select id="finishType">
-          <option>Powder Coat</option>
-          <option>Anodized</option>
-          <option>Stainless</option>
+        <select id="config">
+          <option value="Standard">Standard</option>
+          <option value="Reinforced">Reinforced</option>
         </select></div>
+      <div class="field"><label for="mounting">Mounting</label>
+        <select id="mounting">
+          <option value="floor">Floor</option>
+          <option value="wall">Wall</option>
+          <option value="mobile">Mobile</option>
+        </select></div>
+      <div class="field"><label for="hardwareTier">Hardware Tier</label>
+        <select id="hardwareTier">
+          <option value="standard">Standard</option>
+          <option value="premium">Premium</option>
+        </select></div>
+      <div class="field"><label for="orderQty">Order Quantity</label>
+        <input id="orderQty" type="number" min="1" max="999" value="1"></div>
     </div>
+
+    <div class="bom-caption" id="bomCaption"></div>
+
     <table class="bom">
-      <thead><tr><th>Component</th><th>Item</th><th>Unit</th><th style="text-align:right">Qty</th></tr></thead>
+      <thead><tr>
+        <th>Component</th>
+        <th>Item Code</th>
+        <th>Mount</th>
+        <th>Unit</th>
+        <th style="text-align:right">Qty</th>
+        <th>Lead Time</th>
+        <th style="text-align:right">Unit Price</th>
+        <th style="text-align:right">Subtotal</th>
+      </tr></thead>
       <tbody id="bomBody"></tbody>
     </table>
+
+    <div class="bom-summary" id="bomSummary">
+      <div>
+        <div class="label">Order summary</div>
+        <div id="bomSummaryText" style="margin-top:2px"></div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">Lead Time</div>
+        <div class="lead-value" id="bomLead">—</div>
+      </div>
+      <div style="text-align:right">
+        <div class="label">Grand Total</div>
+        <div class="value" id="bomTotal">—</div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -362,7 +520,13 @@ table.lookup td.dirty{ background: var(--warn-soft); }
       <span id="unsavedBadge" class="unsaved-badge hidden">unsaved edits</span>
       <button id="adminToggleBtn" class="btn" style="margin-left:auto">Admin Mode</button>
     </h2>
-    <div class="sub">Look up the SKU for any finish or edge band by part type. Admin Mode unlocks inline editing and a Save &amp; Download flow.</div>
+    <div class="sub">Browse SKUs by finish or edge band. Search filters both tables; Admin Mode unlocks inline editing and a Save &amp; Download flow.</div>
+
+    <div class="materials-toolbar">
+      <input type="search" id="materialSearch" placeholder="Search SKU, finish, or hardware…" autocomplete="off">
+      <button id="expandAllBtn"   class="btn">Expand all</button>
+      <button id="collapseAllBtn" class="btn">Collapse all</button>
+    </div>
 
     <div id="adminBar" class="admin-bar hidden">
       <span class="badge">Admin</span>
@@ -372,21 +536,25 @@ table.lookup td.dirty{ background: var(--warn-soft); }
       <button id="discardEditsBtn" class="btn warn">Discard</button>
     </div>
 
-    <details class="fold" open>
-      <summary>Finishes</summary>
+    <details class="fold" open data-fold="finishes">
+      <summary>Finishes <span class="count" id="finishesCount"></span></summary>
       <div class="body">
         <table class="lookup" id="finishesTable">
           <thead><tr>
-            <th>Finish</th><th>Powder Coat SKU</th><th>Anodized SKU</th>
+            <th>Finish</th><th>Code</th>
+            <th>Powder Coat SKU</th><th>Anodized SKU</th>
             <th>Stainless SKU</th><th>Primary Hardware</th><th>Secondary Hardware</th>
           </tr></thead>
           <tbody></tbody>
         </table>
+        <div class="fold-collapse-row">
+          <button class="btn ghost fold-collapse">Collapse section ▴</button>
+        </div>
       </div>
     </details>
 
-    <details class="fold">
-      <summary>Edge Bands</summary>
+    <details class="fold" data-fold="edge_bands">
+      <summary>Edge Bands <span class="count" id="edgeBandsCount"></span></summary>
       <div class="body">
         <table class="lookup" id="edgeBandsTable">
           <thead><tr>
@@ -394,6 +562,9 @@ table.lookup td.dirty{ background: var(--warn-soft); }
           </tr></thead>
           <tbody></tbody>
         </table>
+        <div class="fold-collapse-row">
+          <button class="btn ghost fold-collapse">Collapse section ▴</button>
+        </div>
       </div>
     </details>
   </div>
@@ -407,22 +578,16 @@ table.lookup td.dirty{ background: var(--warn-soft); }
 
     <div class="wiki-intro">
       <h3>What this dashboard does</h3>
-      <p>This is a self-contained tool for building production bills of materials at Atlas Manufacturing Co. It runs entirely in your browser — no server, no install. Pick a product, get a BOM. Look up part SKUs. Edit them inline if you have permission. Everything in this file (data, fonts, logo, screenshots) is embedded, so you can email it, pin it to SharePoint, or save it to a USB stick and it still works.</p>
+      <p>This is a self-contained tool for building production bills of materials at Atlas Manufacturing Co. It runs entirely in your browser — no server, no install. Pick a product, configure it, get a live BOM with item codes, lead time, and total. Look up part SKUs. Edit them inline if you have permission. Everything in this file (data, fonts, logo, screenshots) is embedded, so you can email it, pin it to SharePoint, or save it to a USB stick and it still works.</p>
       <p>This is a portfolio demo with mock data. The real version was built for an internal manufacturing team — same architecture, different domain.</p>
     </div>
 
     <details class="fold" open>
       <summary>BOM Builder — picking a configuration</summary>
       <div class="body">
-        <p>Choose a <b>Product Line</b> (e.g. Workbench, Tool Cabinet), a <b>Finish</b>, a <b>Size</b>, and a <b>Configuration</b> if applicable. The table below the form refreshes live as you change selections. Hardware-kit and edge-banding rows look up their SKU from the Finishes and EdgeBands tables, so changing the finish swaps in the right hardware automatically.</p>
-        <div class="wiki-figure">
+        <p>Pick a <b>Product Line</b>, then walk down the form: <b>Finish</b> + <b>Finish Type</b> drive the structural component's SKU; <b>Mounting</b> hides rows that don't apply (e.g. casters disappear on a Floor mount); <b>Hardware Tier</b> swaps the Hardware Kit between Primary and Secondary; <b>Order Quantity</b> multiplies every subtotal. The table refreshes live and yellow-flashes any rows that just changed.</p>
+        <div class="wiki-figure" data-anno="bom-builder.png">
           <img src="__GUIDE_IMG_BOM_BUILDER__" alt="BOM Builder screenshot">
-          <svg viewBox="0 0 1480 700" preserveAspectRatio="none">
-            <rect class="anno-rect" x="40" y="120" width="1400" height="120"></rect>
-            <text class="anno-label" x="55" y="110">1. Pick product line, finish, size, configuration</text>
-            <rect class="anno-rect" x="40" y="290" width="1400" height="380"></rect>
-            <text class="anno-label" x="55" y="280">2. BOM table refreshes live</text>
-          </svg>
         </div>
       </div>
     </details>
@@ -430,13 +595,9 @@ table.lookup td.dirty{ background: var(--warn-soft); }
     <details class="fold">
       <summary>Materials Lookup — browsing SKUs</summary>
       <div class="body">
-        <p>The Materials Lookup tab is two collapsible tables: <b>Finishes</b> (one row per finish, columns for each finish type and the matching hardware kits) and <b>Edge Bands</b> (one row per finish, separate columns for Standard vs. Reinforced configurations). It's a flat read-only view by default — useful for shop-floor reference.</p>
-        <div class="wiki-figure">
+        <p>The Materials Lookup tab is two collapsible tables: <b>Finishes</b> (one row per finish, columns for each finish type and the matching hardware kits) and <b>Edge Bands</b> (one row per finish, separate columns for Standard vs. Reinforced configurations). The toolbar at the top has a live search that filters both tables, plus Expand-all / Collapse-all buttons. Each open section also has a <i>Collapse section</i> button at the bottom, so you can close a long table without scrolling back to its header.</p>
+        <div class="wiki-figure" data-anno="materials-browse.png">
           <img src="__GUIDE_IMG_MATERIALS_BROWSE__" alt="Materials Lookup screenshot">
-          <svg viewBox="0 0 1480 700" preserveAspectRatio="none">
-            <rect class="anno-rect" x="40" y="180" width="1400" height="350"></rect>
-            <text class="anno-label" x="55" y="170">Click a row header to expand / collapse a section</text>
-          </svg>
         </div>
       </div>
     </details>
@@ -445,17 +606,10 @@ table.lookup td.dirty{ background: var(--warn-soft); }
       <summary>Admin Mode — editing &amp; saving</summary>
       <div class="body">
         <p>Click <b>Admin Mode</b> in the top right of the Materials Lookup panel. Cells become editable; edits persist in your browser's <code>localStorage</code> as you make them. When you're done, click <b>Save &amp; Download</b> — the file rewrites itself with your edits baked in and downloads as a new <code>ProductionBOM.html</code>. Replace the old file with the download to make your edits the new source of truth for the next person who opens it.</p>
-        <p>This works because the data is wrapped in <code>DATA_START</code> / <code>DATA_END</code> comment markers in the source. The Save &amp; Download button finds those markers in a snapshot of its own HTML, splices in the new JSON, and offers it as a <code>Blob</code> download.</p>
-        <div class="wiki-figure">
+        <p>This works because the data is wrapped in <code>DATA_START</code> / <code>DATA_END</code> comment markers in the source. The Save &amp; Download button finds those markers in a snapshot of its own HTML, splices in the new JSON, and offers it as a <code>Blob</code> download. <b>Export .xlsx</b> writes a small Excel workbook (Finishes / EdgeBands / _Meta sheets) using a hand-rolled OOXML writer — no external libraries.</p>
+        <div class="wiki-figure" data-anno="materials-admin.png">
           <img src="__GUIDE_IMG_MATERIALS_ADMIN__" alt="Materials Lookup with Admin Mode on">
-          <svg viewBox="0 0 1480 700" preserveAspectRatio="none">
-            <rect class="anno-rect" x="40" y="120" width="1400" height="80"></rect>
-            <text class="anno-label" x="55" y="110">Admin bar: Save &amp; Download / Export .xlsx / Discard</text>
-            <rect class="anno-rect" x="40" y="240" width="1400" height="380"></rect>
-            <text class="anno-label" x="55" y="230">Click any cell to edit — yellow = unsaved</text>
-          </svg>
         </div>
-        <p><b>Export .xlsx</b> writes a small Excel workbook (Finishes / EdgeBands / _Meta sheets) with the current state, using a hand-rolled OOXML writer — no external libraries.</p>
       </div>
     </details>
   </div>
@@ -463,7 +617,14 @@ table.lookup td.dirty{ background: var(--warn-soft); }
 
 </main>
 
-<footer class="meta" id="meta"></footer>
+<footer class="appfooter">
+  <div class="meta-left" id="meta"></div>
+  <div class="meta-right">
+    <span class="pill">Demo</span>
+    <span>Fictional data — for portfolio use only.</span>
+    <a href="https://github.com/qhngo2411/production-dashboard-demo" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
 
 <script>
 "use strict";
@@ -476,15 +637,19 @@ table.lookup td.dirty{ background: var(--warn-soft); }
 // =====================================================================
 const DATA = /*__DATA_START__*//*__DATA__*//*__DATA_END__*/;
 
-/* Snapshot the original HTML for self-rewriting. We grab it eagerly so a
-   later DOM mutation can't taint the snapshot. */
+/* Wiki annotation overlays — emitted by screenshot_guide.py and inlined
+   by build.py. Shape: { "<image>.png": [{x,y,w,h,label,labelY?}, ...] }.
+   Coordinates are in *image pixels* (not display pixels). */
+const GUIDE_ANNOTATIONS = /*__GUIDE_ANNOTATIONS__*/;
+
 const ORIGINAL_HTML_SNAPSHOT = "<!doctype html>\n" + document.documentElement.outerHTML;
 const ORIGINAL_DATA_JSON = JSON.stringify(DATA);
 
 const $ = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 /* =====================================================================
-   2. View switching (BOM Builder / Materials / Wiki)
+   2. View switching
    ===================================================================== */
 document.querySelectorAll(".view-toggle button").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -524,91 +689,217 @@ function refreshConfigVisibility(){
   if(sheet && !sheet.config_selectable) $("config").value = "Standard";
 }
 
-/* ---------- SHOW_RULES: declarative component visibility ---------- *
- * Original problem: which BOM rows show up depends on the picked
- * configuration, finish type, and a few product-line-specific quirks.
- * Encoding that as `if` chains scattered through render() became
- * unreadable as the SMEs added rules. So: rules live in a table, each
- * row matches by component name and decides via a context object.
- * Adding a new rule = appending to this list. */
+/* Disable Finish Type options that the picked finish doesn't have, and
+   auto-fall-back to one that does. */
+function refreshFinishTypeAvailability(){
+  const f = DATA.finishes[$("finish").value] || {};
+  const available = {
+    "Powder Coat": !!f.powder_coat_sku,
+    "Anodized":    !!f.anodized_sku,
+    "Stainless":   !!f.stainless_sku,
+  };
+  const sel = $("finishType");
+  for(const opt of sel.options){
+    opt.disabled = !available[opt.value];
+  }
+  if(!available[sel.value]){
+    const first = Object.entries(available).find(([, ok]) => ok);
+    if(first) sel.value = first[0];
+  }
+}
+
+/* ---------- SHOW_RULES — declarative component visibility ----------
+   Several inputs gate which rows show. Encoding that as `if` chains
+   inside render() got unreadable as the SMEs added rules, so rules live
+   in a small table; each row matches by component name and decides via a
+   context object. Adding a new rule = appending to this list. */
 const SHOW_RULES = [
-  // Edge Banding only applies to lines that have it as a component AND
-  // when the configuration is set — already filtered upstream, but make
-  // sure single-config lines don't accidentally surface a Reinforced row.
+  // Mounting filter — applied to every row, falls through to a default.
+  {
+    match: () => true,
+    show:  ctx => {
+      const m = (DATA.mounting || {})[ctx.componentName];
+      if(!m) return true;
+      return !!m[ctx.mounting];
+    },
+  },
+  // Reinforced edge banding only when configuration is selectable.
   {
     match: n => n === "edge banding",
     show:  ctx => ctx.configSelectable,
   },
-  // Hardware kit always shows — included for symmetry / future-proofing
-  {
-    match: n => n === "hardware kit",
-    show:  () => true,
-  },
 ];
 
 function shouldShowComponent(name, ctx){
-  const n = (name || "").toLowerCase();
+  const lc = (name || "").toLowerCase();
   for(const r of SHOW_RULES){
-    if(r.match(n)) return r.show(ctx);
+    if(!r.match(lc, ctx)) continue;
+    if(!r.show({ ...ctx, componentName: name })) return false;
   }
   return true;
 }
 
-/* Resolve item codes that depend on the picked finish / configuration.
-   __HW__ → Primary Hardware kit for this finish.
-   __EB__ → Edge Banding SKU for this configuration + finish. */
+/* Resolve item codes that depend on the picked finish / config / tier.
+   __HW__     → Primary or Secondary hardware kit (Standard vs Premium tier)
+   __EB__     → Edge Banding SKU for this configuration + finish
+   __STRUCT__ → Powder Coat / Anodized / Stainless SKU for the finish
+   anything else → "<base>-<finish_code>" */
 function resolveItem(rawItem, ctx){
+  const f = DATA.finishes[ctx.finish] || {};
   if(rawItem === "__HW__"){
-    const f = DATA.finishes[ctx.finish] || {};
-    return f.primary_hardware || "—";
+    return (ctx.hardwareTier === "premium")
+      ? (f.secondary_hardware || f.primary_hardware || "—")
+      : (f.primary_hardware   || "—");
   }
   if(rawItem === "__EB__"){
     const bucket = ctx.config === "Reinforced" ? "reinforced" : "standard";
     return (DATA.edge_bands[bucket] || {})[ctx.finish] || "—";
   }
-  return rawItem || "—";
+  if(rawItem === "__STRUCT__"){
+    if(ctx.finishType === "Powder Coat") return f.powder_coat_sku || "—";
+    if(ctx.finishType === "Anodized")    return f.anodized_sku    || "—";
+    if(ctx.finishType === "Stainless")   return f.stainless_sku   || "—";
+    return "—";
+  }
+  if(rawItem){
+    const code = f.code || "";
+    return code ? `${rawItem}-${code}` : rawItem;
+  }
+  return "—";
+}
+
+/* Pricing lookup. Returns {price, lead}. Honors per-finish-type pricing
+   for structural components; everything else falls back to the "—" key. */
+function lookupPricing(componentName, ctx){
+  const p = (DATA.pricing || {})[componentName];
+  if(!p) return { price: 0, lead: 0 };
+  const byType = p[ctx.finishType] || p["—"];
+  if(!byType) return { price: 0, lead: 0 };
+  return { price: byType.price || 0, lead: byType.lead || 0 };
 }
 
 function formatNum(v){
-  if(v === null || v === undefined || v === "") return "—";
-  if(typeof v === "number") return Number.isInteger(v) ? String(v) : v.toFixed(2);
-  return String(v);
+  if(v === null || v === undefined || v === "") return null;
+  if(typeof v === "number") return Number.isInteger(v) ? v : Number(v.toFixed(2));
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
 }
 
-function renderBom(){
+function renderBom(prevSnapshot){
   const sheet = currentSheet();
   const tbody = $("bomBody");
+  const prev = prevSnapshot || readBomSnapshot();
   tbody.innerHTML = "";
-  if(!sheet){ return; }
+  if(!sheet){ updateBomSummary(0, 0); return; }
 
   const ctx = {
-    finish: $("finish").value,
-    size:   $("productSize").value,
-    config: sheet.config_selectable ? $("config").value : "Standard",
-    finishType: $("finishType").value,
+    finish:       $("finish").value,
+    finishType:   $("finishType").value,
+    size:         $("productSize").value,
+    config:       sheet.config_selectable ? $("config").value : "Standard",
+    mounting:     $("mounting").value,
+    hardwareTier: $("hardwareTier").value,
+    orderQty:     Math.max(1, parseInt($("orderQty").value, 10) || 1),
     configSelectable: sheet.config_selectable,
   };
+
+  renderBomCaption(ctx, sheet);
 
   const row = sheet.rows.find(r => r.size === ctx.size && r.config === ctx.config);
   if(!row){
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td colspan="4" style="color:var(--muted); padding:18px; text-align:center">
+    tr.innerHTML = `<td colspan="8" style="color:var(--muted); padding:18px; text-align:center">
       No matching size/configuration row in this BOM.</td>`;
     tbody.appendChild(tr);
+    updateBomSummary(0, 0);
     return;
   }
 
+  let grandTotal = 0, maxLead = 0;
+
   for(const c of sheet.components){
     if(!shouldShowComponent(c.name, ctx)) continue;
+    const baseQty = formatNum(row.values[c.name]);
+    if(baseQty === null) continue;
+    const qty = baseQty * ctx.orderQty;
     const item = resolveItem(c.item, ctx);
-    const qty  = formatNum(row.values[c.name]);
+    const { price, lead } = lookupPricing(c.name, ctx);
+    const subtotal = price * qty;
+    grandTotal += subtotal;
+    if(lead > maxLead) maxLead = lead;
+
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td>${escapeHtml(c.name)}</td>
-                    <td class="item">${escapeHtml(item)}</td>
-                    <td class="unit">${escapeHtml(c.unit || "")}</td>
-                    <td class="qty">${escapeHtml(qty)}</td>`;
+    if(c.name === sheet.structural) tr.classList.add("struct");
+    tr.dataset.comp = c.name;
+    tr.innerHTML =
+      `<td>${escapeHtml(c.name)}</td>` +
+      `<td class="item">${escapeHtml(item)}</td>` +
+      `<td class="mount">${escapeHtml(mountLabel(c.name))}</td>` +
+      `<td class="unit">${escapeHtml(c.unit || "")}</td>` +
+      `<td class="qty">${qty}</td>` +
+      `<td class="lead">${lead ? lead + " d" : "—"}</td>` +
+      `<td class="price">${price ? fmt.format(price) : "—"}</td>` +
+      `<td class="subtotal">${subtotal ? fmt.format(subtotal) : "—"}</td>`;
+
+    // Cascade flash: highlight rows whose item code or price changed since
+    // the last render. Helps the demo "feel" responsive on every input.
+    const key = c.name;
+    const before = prev[key];
+    if(before && (before.item !== item || before.subtotal !== subtotal)){
+      tr.classList.add("flash");
+      requestAnimationFrame(() => requestAnimationFrame(() => tr.classList.remove("flash")));
+    }
     tbody.appendChild(tr);
   }
+
+  updateBomSummary(grandTotal, maxLead);
+}
+
+function readBomSnapshot(){
+  const out = {};
+  document.querySelectorAll("#bomBody tr").forEach(tr => {
+    const comp = tr.dataset.comp; if(!comp) return;
+    const cells = tr.querySelectorAll("td");
+    out[comp] = {
+      item:     cells[1] ? cells[1].textContent : "",
+      subtotal: cells[7] ? cells[7].textContent : "",
+    };
+  });
+  return out;
+}
+
+function mountLabel(componentName){
+  const m = (DATA.mounting || {})[componentName];
+  if(!m) return "all";
+  const parts = [];
+  if(m.floor)  parts.push("Floor");
+  if(m.wall)   parts.push("Wall");
+  if(m.mobile) parts.push("Mobile");
+  return parts.length === 3 ? "all" : parts.join(" / ");
+}
+
+function renderBomCaption(ctx, sheet){
+  const f = DATA.finishes[ctx.finish] || {};
+  const swatch = f.color_hex
+    ? `<span class="swatch" style="background:${f.color_hex}"></span>`
+    : "";
+  const bits = [
+    `<span class="tag">${swatch}<b>${escapeHtml(ctx.finish || "—")}</b> · ${escapeHtml(ctx.finishType)}</span>`,
+    `<span class="tag"><b>${escapeHtml($("bomType").value)}</b> · ${escapeHtml(ctx.size || "—")}${sheet.config_selectable ? " · " + escapeHtml(ctx.config) : ""}</span>`,
+    `<span class="tag">Mount: <b>${escapeHtml(capitalize(ctx.mounting))}</b></span>`,
+    `<span class="tag">Hardware: <b>${escapeHtml(capitalize(ctx.hardwareTier))}</b></span>`,
+    `<span class="tag">Qty: <b>${ctx.orderQty}</b></span>`,
+  ];
+  $("bomCaption").innerHTML = bits.join(" ");
+}
+
+function capitalize(s){ return (s || "").charAt(0).toUpperCase() + (s || "").slice(1); }
+
+function updateBomSummary(grandTotal, maxLead){
+  $("bomTotal").textContent = grandTotal ? fmt.format(grandTotal) : "—";
+  $("bomLead").textContent  = maxLead ? `${maxLead} business days` : "—";
+  const qty = Math.max(1, parseInt($("orderQty").value, 10) || 1);
+  $("bomSummaryText").textContent = `${qty} unit${qty === 1 ? "" : "s"} of ${$("bomType").value || "—"} — ${$("finish").value || "—"} (${$("finishType").value}) — ${capitalize($("mounting").value)} mount, ${capitalize($("hardwareTier").value)} hardware`;
 }
 
 function escapeHtml(s){
@@ -617,16 +908,18 @@ function escapeHtml(s){
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-/* Wire builder controls */
 function initBuilder(){
   fillOptions($("bomType"), DATA.bom_types || []);
   fillOptions($("finish"),  Object.keys(DATA.finishes || {}));
   refreshSizes();
   refreshConfigVisibility();
-  ["bomType","finish","productSize","config","finishType"].forEach(id => {
-    $(id).addEventListener("change", () => {
-      if(id === "bomType"){ refreshSizes(); refreshConfigVisibility(); }
-      renderBom();
+  refreshFinishTypeAvailability();
+  ["bomType","finish","finishType","productSize","config","mounting","hardwareTier","orderQty"].forEach(id => {
+    $(id).addEventListener("input", () => {
+      const prev = readBomSnapshot();
+      if(id === "bomType"){ refreshSizes(); refreshConfigVisibility(); refreshFinishTypeAvailability(); }
+      if(id === "finish"){ refreshFinishTypeAvailability(); }
+      renderBom(prev);
     });
   });
   renderBom();
@@ -635,11 +928,11 @@ function initBuilder(){
 /* =====================================================================
    4. Materials Lookup + Admin Mode
    ===================================================================== */
-const EDIT_KEY  = "atlas-bom-edits-v1";
-const ADMIN_KEY = "atlas-bom-admin-v1";
+const EDIT_KEY  = "atlas-bom-edits-v2";
+const ADMIN_KEY = "atlas-bom-admin-v2";
 
 let adminMode = false;
-const materialEdits = new Map();   // key = "table|row|field"  →  new value
+const materialEdits = new Map();
 
 function loadEditsFromStorage(){
   try {
@@ -658,7 +951,6 @@ function saveEditsToStorage(){
 }
 
 function applyEditsToData(){
-  // Replay every recorded edit onto DATA in-place.
   for(const [k, v] of materialEdits){
     const [table, row, field] = k.split("|");
     if(table === "finishes" && DATA.finishes[row]){
@@ -671,14 +963,17 @@ function applyEditsToData(){
 }
 
 function renderMaterials(){
-  // Finishes table
   const finishesBody = $("finishesTable").querySelector("tbody");
   finishesBody.innerHTML = "";
   for(const [name, f] of Object.entries(DATA.finishes || {})){
     const tr = document.createElement("tr");
     tr.dataset.row = name;
+    const swatch = f.color_hex
+      ? `<span class="swatch" style="background:${f.color_hex}"></span>`
+      : "";
     tr.innerHTML =
-      `<td>${escapeHtml(name)}</td>` +
+      `<td>${swatch}${escapeHtml(name)}</td>` +
+      `<td>${escapeHtml(f.code || "")}</td>` +
       cellHtml("finishes", name, "powder_coat_sku",   f.powder_coat_sku) +
       cellHtml("finishes", name, "anodized_sku",      f.anodized_sku) +
       cellHtml("finishes", name, "stainless_sku",     f.stainless_sku) +
@@ -687,7 +982,6 @@ function renderMaterials(){
     finishesBody.appendChild(tr);
   }
 
-  // EdgeBands table
   const ebBody = $("edgeBandsTable").querySelector("tbody");
   ebBody.innerHTML = "";
   const finishNames = new Set([
@@ -695,15 +989,23 @@ function renderMaterials(){
     ...Object.keys(DATA.edge_bands.reinforced || {}),
   ]);
   for(const name of finishNames){
+    const f = DATA.finishes[name] || {};
+    const swatch = f.color_hex
+      ? `<span class="swatch" style="background:${f.color_hex}"></span>`
+      : "";
     const tr = document.createElement("tr");
     tr.dataset.row = name;
     tr.innerHTML =
-      `<td>${escapeHtml(name)}</td>` +
+      `<td>${swatch}${escapeHtml(name)}</td>` +
       cellHtml("edge_bands", name, "standard",   (DATA.edge_bands.standard||{})[name]) +
       cellHtml("edge_bands", name, "reinforced", (DATA.edge_bands.reinforced||{})[name]);
     ebBody.appendChild(tr);
   }
+
+  $("finishesCount").textContent  = `(${Object.keys(DATA.finishes || {}).length})`;
+  $("edgeBandsCount").textContent = `(${finishNames.size})`;
   refreshAdminEditAffordances();
+  applyMaterialFilter();
 }
 
 function cellHtml(table, row, field, val){
@@ -723,7 +1025,6 @@ function refreshAdminEditAffordances(){
   });
 }
 
-/* Track edits on blur (only when admin mode is on) */
 document.addEventListener("blur", e => {
   const td = e.target.closest?.(".editable[contenteditable]");
   if(!td) return;
@@ -743,6 +1044,7 @@ document.addEventListener("blur", e => {
   }
   saveEditsToStorage();
   updateUnsavedBadge();
+  renderBom();   // edits cascade into the BOM Builder live
 }, true);
 
 function updateUnsavedBadge(){
@@ -765,6 +1067,40 @@ $("adminToggleBtn").addEventListener("click", () => {
   $("adminToggleBtn").textContent = adminMode ? "Exit Admin Mode" : "Admin Mode";
   try { localStorage.setItem(ADMIN_KEY, adminMode ? "1" : "0"); } catch(e){}
   refreshAdminEditAffordances();
+});
+
+/* Search filter — walks every row in both lookup tables. Auto-opens
+   folds with matches, collapses ones without. */
+function applyMaterialFilter(){
+  const q = ($("materialSearch").value || "").trim().toLowerCase();
+  document.querySelectorAll("details.fold[data-fold] .lookup").forEach(table => {
+    let matches = 0;
+    table.querySelectorAll("tbody tr").forEach(tr => {
+      const hit = !q || tr.textContent.toLowerCase().includes(q);
+      tr.classList.toggle("hidden", !hit);
+      if(hit) matches++;
+    });
+    const fold = table.closest("details.fold");
+    if(q){
+      fold.open = matches > 0;
+    }
+  });
+}
+
+$("materialSearch").addEventListener("input", applyMaterialFilter);
+
+$("expandAllBtn").addEventListener("click", () => {
+  document.querySelectorAll('details.fold[data-fold]').forEach(d => d.open = true);
+});
+$("collapseAllBtn").addEventListener("click", () => {
+  document.querySelectorAll('details.fold[data-fold]').forEach(d => d.open = false);
+});
+
+document.querySelectorAll(".fold-collapse").forEach(btn => {
+  btn.addEventListener("click", e => {
+    const d = e.target.closest("details.fold");
+    if(d) d.open = false;
+  });
 });
 
 /* =====================================================================
@@ -806,7 +1142,6 @@ $("saveDownloadBtn").addEventListener("click", () => {
 $("discardEditsBtn").addEventListener("click", () => {
   if(materialEdits.size === 0){ setAdminStatus("Nothing to discard."); return; }
   if(!confirm(`Discard ${materialEdits.size} edit(s)? This can't be undone.`)) return;
-  // Restore DATA from the original snapshot
   const orig = JSON.parse(ORIGINAL_DATA_JSON);
   for(const k of Object.keys(DATA)) delete DATA[k];
   Object.assign(DATA, orig);
@@ -844,7 +1179,7 @@ const XlsxWriter = (() => {
       .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
       .replace(/"/g,"&quot;").replace(/'/g,"&apos;");
   }
-  function colLetter(n){ // 0-indexed
+  function colLetter(n){
     let s = "", i = n + 1;
     while(i > 0){ const r = (i - 1) % 26; s = String.fromCharCode(65 + r) + s; i = Math.floor((i - 1) / 26); }
     return s;
@@ -924,7 +1259,6 @@ const XlsxWriter = (() => {
     xml += `<Relationship Id="rId${names.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`;
     return xml + '</Relationships>';
   }
-  /* PKZIP "stored" (uncompressed) container builder */
   function buildZip(files){
     const enc = new TextEncoder();
     const localHeaders = [], centralDirs = [];
@@ -937,7 +1271,7 @@ const XlsxWriter = (() => {
       lv.setUint32(0, 0x04034b50, true);
       lv.setUint16(4, 0x0014, true);
       lv.setUint16(6, 0, true);
-      lv.setUint16(8, 0, true);          // method = stored
+      lv.setUint16(8, 0, true);
       lv.setUint16(10, 0, true);
       lv.setUint16(12, 0x21, true);
       lv.setUint32(14, crc, true);
@@ -994,12 +1328,14 @@ const XlsxWriter = (() => {
       ["Editor", meta["Editor"] || ""],
       ["Source", "Generated from Atlas BOM dashboard — Export to xlsx"],
     ];
-    const finishHeaders = ["Finish", "Powder Coat SKU", "Anodized SKU",
-      "Stainless SKU", "Primary Hardware Kit", "Secondary Hardware Kit"];
+    const finishHeaders = ["Finish", "Code", "Color Hex",
+      "Powder Coat SKU", "Anodized SKU", "Stainless SKU",
+      "Primary Hardware Kit", "Secondary Hardware Kit"];
     const finishRows = [finishHeaders];
     for(const name of Object.keys(DATA.finishes || {}).sort()){
       const f = DATA.finishes[name] || {};
-      finishRows.push([name, f.powder_coat_sku, f.anodized_sku, f.stainless_sku,
+      finishRows.push([name, f.code, f.color_hex,
+                       f.powder_coat_sku, f.anodized_sku, f.stainless_sku,
                        f.primary_hardware, f.secondary_hardware]);
     }
     const ebHeaders = ["Finish", "Standard SKU", "Reinforced SKU"];
@@ -1016,8 +1352,8 @@ const XlsxWriter = (() => {
 
     const sheets = [
       { name: "_Meta",     rows: metaRows,   opts: { frozenRow: 1, colWidths: [22, 60] }},
-      { name: "Finishes",  rows: finishRows, opts: { frozenRow: 1, colWidths: [18, 22, 22, 22, 26, 26] }},
-      { name: "EdgeBands", rows: ebRows,     opts: { frozenRow: 1, colWidths: [18, 18, 18] }},
+      { name: "Finishes",  rows: finishRows, opts: { frozenRow: 1, colWidths: [18, 8, 12, 22, 22, 22, 26, 26] }},
+      { name: "EdgeBands", rows: ebRows,     opts: { frozenRow: 1, colWidths: [20, 18, 18] }},
     ];
     const enc = new TextEncoder();
     const files = {};
@@ -1048,7 +1384,37 @@ $("exportXlsxBtn").addEventListener("click", () => {
 });
 
 /* =====================================================================
-   7. Boot
+   7. Wiki annotations — pull rect coords from GUIDE_ANNOTATIONS, render
+   precisely-positioned SVG overlays per figure based on the underlying
+   image's natural pixel dimensions.
+   ===================================================================== */
+function decorateWikiFigures(){
+  document.querySelectorAll(".wiki-figure[data-anno]").forEach(fig => {
+    const key = fig.dataset.anno;
+    const anno = (GUIDE_ANNOTATIONS && GUIDE_ANNOTATIONS[key]) || [];
+    const img  = fig.querySelector("img");
+    if(!img || !anno.length) return;
+    const place = () => {
+      const w = img.naturalWidth, h = img.naturalHeight;
+      if(!w || !h) return;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">`;
+      for(const a of anno){
+        svg += `<rect class="anno-rect" x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}"/>`;
+        const labelY = (a.labelY != null) ? a.labelY : Math.max(20, a.y - 8);
+        svg += `<text class="anno-label" x="${a.x + 6}" y="${labelY}">${escapeHtml(a.label)}</text>`;
+      }
+      svg += `</svg>`;
+      const existing = fig.querySelector("svg");
+      if(existing) existing.remove();
+      fig.insertAdjacentHTML("beforeend", svg);
+    };
+    if(img.complete) place();
+    else img.addEventListener("load", place, { once: true });
+  });
+}
+
+/* =====================================================================
+   8. Boot
    ===================================================================== */
 loadEditsFromStorage();
 try {
@@ -1062,10 +1428,13 @@ try {
 initBuilder();
 renderMaterials();
 updateUnsavedBadge();
+decorateWikiFigures();
 
-const meta = DATA.workbook_meta || {};
-$("meta").textContent = `Atlas Manufacturing Co. — Production BOM Dashboard. `
-  + `Workbook ${meta["Workbook Version"] || "—"}, last updated ${meta["Last Updated"] || "—"}.`;
+const wbMeta = DATA.workbook_meta || {};
+$("meta").innerHTML =
+  `<b>Atlas Manufacturing Co.</b> · Production BOM Dashboard · `
+  + `Workbook ${escapeHtml(wbMeta["Workbook Version"] || "—")}, `
+  + `last updated ${escapeHtml(wbMeta["Last Updated"] || "—")}.`;
 </script>
 </body>
 </html>
