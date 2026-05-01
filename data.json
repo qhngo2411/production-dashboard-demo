@@ -1,0 +1,639 @@
+{
+  "bom_types": [
+    "Workbench",
+    "Tool Cabinet",
+    "Wall Rack",
+    "Mobile Cart",
+    "Modular Bin Wall"
+  ],
+  "finishes": {
+    "Slate Grey": {
+      "powder_coat_sku": "PC-SG-001",
+      "anodized_sku": "AN-SG-014",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02"
+    },
+    "Charcoal": {
+      "powder_coat_sku": "PC-CH-002",
+      "anodized_sku": "AN-CH-015",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02"
+    },
+    "Safety Yellow": {
+      "powder_coat_sku": "PC-SY-003",
+      "anodized_sku": null,
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02"
+    },
+    "Signal Red": {
+      "powder_coat_sku": "PC-SR-004",
+      "anodized_sku": null,
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02"
+    },
+    "Forest Green": {
+      "powder_coat_sku": "PC-FG-005",
+      "anodized_sku": "AN-FG-016",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02"
+    },
+    "Navy Blue": {
+      "powder_coat_sku": "PC-NB-006",
+      "anodized_sku": "AN-NB-017",
+      "stainless_sku": null,
+      "primary_hardware": "HW-ZN-01",
+      "secondary_hardware": "HW-ZN-02"
+    },
+    "Brushed Steel": {
+      "powder_coat_sku": null,
+      "anodized_sku": "AN-BS-018",
+      "stainless_sku": "SS-BS-021",
+      "primary_hardware": "HW-SS-03",
+      "secondary_hardware": "HW-SS-04"
+    },
+    "Mirror Polish": {
+      "powder_coat_sku": null,
+      "anodized_sku": null,
+      "stainless_sku": "SS-MP-022",
+      "primary_hardware": "HW-SS-03",
+      "secondary_hardware": "HW-SS-04"
+    }
+  },
+  "edge_bands": {
+    "standard": {
+      "Slate Grey": "EB-SG-S",
+      "Charcoal": "EB-CH-S",
+      "Safety Yellow": "EB-SY-S",
+      "Signal Red": "EB-SR-S",
+      "Forest Green": "EB-FG-S",
+      "Navy Blue": "EB-NB-S",
+      "Brushed Steel": "EB-BS-S",
+      "Mirror Polish": "EB-MP-S"
+    },
+    "reinforced": {
+      "Slate Grey": "EB-SG-R",
+      "Charcoal": "EB-CH-R",
+      "Safety Yellow": "EB-SY-R",
+      "Signal Red": "EB-SR-R",
+      "Forest Green": "EB-FG-R",
+      "Navy Blue": "EB-NB-R",
+      "Brushed Steel": "EB-BS-R",
+      "Mirror Polish": "EB-MP-R"
+    }
+  },
+  "boms": {
+    "Workbench": {
+      "config_selectable": true,
+      "components": [
+        {
+          "name": "Frame Steel 14ga",
+          "unit": "ft",
+          "item": "FR-14"
+        },
+        {
+          "name": "Worktop Panel",
+          "unit": "ea",
+          "item": "WT-PNL"
+        },
+        {
+          "name": "Leveling Feet",
+          "unit": "set",
+          "item": "FT-LVL"
+        },
+        {
+          "name": "Cross Brace",
+          "unit": "ea",
+          "item": "CB-STD"
+        },
+        {
+          "name": "Hardware Kit",
+          "unit": "kit",
+          "item": "__HW__"
+        },
+        {
+          "name": "Edge Banding",
+          "unit": "ft",
+          "item": "__EB__"
+        }
+      ],
+      "rows": [
+        {
+          "size": "24\" x 36\"",
+          "config": "Standard",
+          "values": {
+            "Frame Steel 14ga": 12,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 6
+          }
+        },
+        {
+          "size": "24\" x 36\"",
+          "config": "Reinforced",
+          "values": {
+            "Frame Steel 14ga": 12,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 8
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Standard",
+          "values": {
+            "Frame Steel 14ga": 16,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 2,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 9
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Reinforced",
+          "values": {
+            "Frame Steel 14ga": 16,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 2,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 12
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Standard",
+          "values": {
+            "Frame Steel 14ga": 20,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 2,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 12
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Reinforced",
+          "values": {
+            "Frame Steel 14ga": 20,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 2,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 16
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Standard",
+          "values": {
+            "Frame Steel 14ga": 24,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 3,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 15
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Reinforced",
+          "values": {
+            "Frame Steel 14ga": 24,
+            "Worktop Panel": 1,
+            "Leveling Feet": 1,
+            "Cross Brace": 3,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 20
+          }
+        }
+      ]
+    },
+    "Tool Cabinet": {
+      "config_selectable": true,
+      "components": [
+        {
+          "name": "Cabinet Body 16ga",
+          "unit": "ea",
+          "item": "CB-16"
+        },
+        {
+          "name": "Drawer Slide Set",
+          "unit": "set",
+          "item": "DS-FB"
+        },
+        {
+          "name": "Door Panel",
+          "unit": "ea",
+          "item": "DR-PNL"
+        },
+        {
+          "name": "Lock Assembly",
+          "unit": "ea",
+          "item": "LK-ASM"
+        },
+        {
+          "name": "Hardware Kit",
+          "unit": "kit",
+          "item": "__HW__"
+        },
+        {
+          "name": "Edge Banding",
+          "unit": "ft",
+          "item": "__EB__"
+        }
+      ],
+      "rows": [
+        {
+          "size": "24\" x 36\"",
+          "config": "Standard",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 2,
+            "Door Panel": 1,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 6
+          }
+        },
+        {
+          "size": "24\" x 36\"",
+          "config": "Reinforced",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 2,
+            "Door Panel": 1,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 8
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Standard",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 3,
+            "Door Panel": 2,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 9
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Reinforced",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 3,
+            "Door Panel": 2,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 12
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Standard",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 4,
+            "Door Panel": 2,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 12
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Reinforced",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 4,
+            "Door Panel": 2,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 16
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Standard",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 5,
+            "Door Panel": 2,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 15
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Reinforced",
+          "values": {
+            "Cabinet Body 16ga": 1,
+            "Drawer Slide Set": 5,
+            "Door Panel": 2,
+            "Lock Assembly": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 20
+          }
+        }
+      ]
+    },
+    "Wall Rack": {
+      "config_selectable": false,
+      "components": [
+        {
+          "name": "Rack Steel 12ga",
+          "unit": "ft",
+          "item": "RK-12"
+        },
+        {
+          "name": "Mount Bracket",
+          "unit": "ea",
+          "item": "MT-BRK"
+        },
+        {
+          "name": "Tool Hooks",
+          "unit": "set",
+          "item": "HK-SET"
+        },
+        {
+          "name": "Hardware Kit",
+          "unit": "kit",
+          "item": "__HW__"
+        }
+      ],
+      "rows": [
+        {
+          "size": "24\" x 36\"",
+          "config": "Standard",
+          "values": {
+            "Rack Steel 12ga": 6,
+            "Mount Bracket": 2,
+            "Tool Hooks": 1,
+            "Hardware Kit": "__HW__"
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Standard",
+          "values": {
+            "Rack Steel 12ga": 9,
+            "Mount Bracket": 3,
+            "Tool Hooks": 1,
+            "Hardware Kit": "__HW__"
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Standard",
+          "values": {
+            "Rack Steel 12ga": 12,
+            "Mount Bracket": 4,
+            "Tool Hooks": 1,
+            "Hardware Kit": "__HW__"
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Standard",
+          "values": {
+            "Rack Steel 12ga": 15,
+            "Mount Bracket": 4,
+            "Tool Hooks": 1,
+            "Hardware Kit": "__HW__"
+          }
+        }
+      ]
+    },
+    "Mobile Cart": {
+      "config_selectable": true,
+      "components": [
+        {
+          "name": "Cart Frame 14ga",
+          "unit": "ft",
+          "item": "CF-14"
+        },
+        {
+          "name": "Caster Set",
+          "unit": "set",
+          "item": "CS-4PK"
+        },
+        {
+          "name": "Shelf Panel",
+          "unit": "ea",
+          "item": "SH-PNL"
+        },
+        {
+          "name": "Push Handle",
+          "unit": "ea",
+          "item": "PH-STD"
+        },
+        {
+          "name": "Hardware Kit",
+          "unit": "kit",
+          "item": "__HW__"
+        },
+        {
+          "name": "Edge Banding",
+          "unit": "ft",
+          "item": "__EB__"
+        }
+      ],
+      "rows": [
+        {
+          "size": "24\" x 36\"",
+          "config": "Standard",
+          "values": {
+            "Cart Frame 14ga": 10,
+            "Caster Set": 1,
+            "Shelf Panel": 1,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 6
+          }
+        },
+        {
+          "size": "24\" x 36\"",
+          "config": "Reinforced",
+          "values": {
+            "Cart Frame 14ga": 10,
+            "Caster Set": 1,
+            "Shelf Panel": 1,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 8
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Standard",
+          "values": {
+            "Cart Frame 14ga": 14,
+            "Caster Set": 1,
+            "Shelf Panel": 2,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 9
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Reinforced",
+          "values": {
+            "Cart Frame 14ga": 14,
+            "Caster Set": 1,
+            "Shelf Panel": 2,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 12
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Standard",
+          "values": {
+            "Cart Frame 14ga": 18,
+            "Caster Set": 1,
+            "Shelf Panel": 2,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 12
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Reinforced",
+          "values": {
+            "Cart Frame 14ga": 18,
+            "Caster Set": 1,
+            "Shelf Panel": 2,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 16
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Standard",
+          "values": {
+            "Cart Frame 14ga": 22,
+            "Caster Set": 1,
+            "Shelf Panel": 3,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 15
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Reinforced",
+          "values": {
+            "Cart Frame 14ga": 22,
+            "Caster Set": 1,
+            "Shelf Panel": 3,
+            "Push Handle": 1,
+            "Hardware Kit": "__HW__",
+            "Edge Banding": 20
+          }
+        }
+      ]
+    },
+    "Modular Bin Wall": {
+      "config_selectable": false,
+      "components": [
+        {
+          "name": "Bin Wall Panel",
+          "unit": "ea",
+          "item": "BW-PNL"
+        },
+        {
+          "name": "Bin Set Small",
+          "unit": "set",
+          "item": "BN-SM"
+        },
+        {
+          "name": "Bin Set Large",
+          "unit": "set",
+          "item": "BN-LG"
+        },
+        {
+          "name": "Mount Rail",
+          "unit": "ft",
+          "item": "MR-STD"
+        },
+        {
+          "name": "Hardware Kit",
+          "unit": "kit",
+          "item": "__HW__"
+        }
+      ],
+      "rows": [
+        {
+          "size": "24\" x 36\"",
+          "config": "Standard",
+          "values": {
+            "Bin Wall Panel": 1,
+            "Bin Set Small": 1,
+            "Bin Set Large": 0,
+            "Mount Rail": 4,
+            "Hardware Kit": "__HW__"
+          }
+        },
+        {
+          "size": "36\" x 48\"",
+          "config": "Standard",
+          "values": {
+            "Bin Wall Panel": 1,
+            "Bin Set Small": 2,
+            "Bin Set Large": 1,
+            "Mount Rail": 6,
+            "Hardware Kit": "__HW__"
+          }
+        },
+        {
+          "size": "48\" x 60\"",
+          "config": "Standard",
+          "values": {
+            "Bin Wall Panel": 2,
+            "Bin Set Small": 2,
+            "Bin Set Large": 1,
+            "Mount Rail": 8,
+            "Hardware Kit": "__HW__"
+          }
+        },
+        {
+          "size": "60\" x 72\"",
+          "config": "Standard",
+          "values": {
+            "Bin Wall Panel": 2,
+            "Bin Set Small": 3,
+            "Bin Set Large": 2,
+            "Mount Rail": 10,
+            "Hardware Kit": "__HW__"
+          }
+        }
+      ]
+    }
+  },
+  "workbook_meta": {
+    "Workbook Version": "Demo 1.0",
+    "Last Updated": "2026-01-15",
+    "Editor": "Atlas Manufacturing Co. Demo",
+    "Notes": "Fictional dataset for portfolio demo. Not real product data."
+  }
+}
